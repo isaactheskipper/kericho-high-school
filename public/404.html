@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <script>
+      // GitHub Pages has no SPA rewrites. Redirect clean deep links to the
+      // hash route used by the app, preserving query strings.
+      (function () {
+        var repo = '/kericho-high-school';
+        var path = window.location.pathname;
+        var route = path.indexOf(repo) === 0 ? path.slice(repo.length) : path;
+        if (!route || route === '/') route = '/';
+        window.location.replace(repo + '/#' + route + window.location.search);
+      })();
+    </script>
+  </head>
+  <body>
+    <p><a href="/kericho-high-school/">Continue to Kericho High School</a></p>
+  </body>
+</html>
