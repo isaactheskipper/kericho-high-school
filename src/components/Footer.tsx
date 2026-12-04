@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container">
         <p className="footer__giant" aria-label="Kericho High School">
-          Kericho <em>High.</em>
+          <span className="footer__giant-word">Kericho</span> <em>High.</em>
         </p>
         <div className="footer__grid">
           <div className="footer__col">
@@ -26,6 +26,7 @@ export default function Footer() {
                   <Link to={item.to}>{item.label}</Link>
                 </li>
               ))}
+              <li><Link to="/events">Events</Link></li>
             </ul>
           </div>
           <div className="footer__col">

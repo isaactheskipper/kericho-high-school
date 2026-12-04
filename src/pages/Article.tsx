@@ -1,6 +1,8 @@
+import OptimizedImage from '../components/OptimizedImage';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import CtaBand from '../components/CtaBand';
+import IllustrativeNote from '../components/IllustrativeNote';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import { ARTICLES } from '../data/site';
@@ -43,10 +45,11 @@ export default function Article() {
             </div>
           </div>
           <div className="article-hero-img">
-            <img src={article.image} alt={article.title} />
+            <OptimizedImage src={article.image} alt={article.title} loading="eager" />
           </div>
         </header>
         <div className="article-body">
+          <IllustrativeNote />
           <Reveal>
             <p style={{ fontSize: '1.35rem', lineHeight: 1.5, fontWeight: 600 }}>{article.excerpt}</p>
           </Reveal>

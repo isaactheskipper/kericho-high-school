@@ -1,6 +1,8 @@
+import OptimizedImage from '../components/OptimizedImage';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import CtaBand from '../components/CtaBand';
+import IllustrativeNote from '../components/IllustrativeNote';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 
@@ -31,7 +33,7 @@ export default function Sports() {
       />
       <section className="sport-hero">
         <div className="sport-hero__bg" aria-hidden="true">
-          <img src="images/athletics-start.jpg" alt="" />
+          <OptimizedImage src="images/athletics-start.jpg" alt="" loading="eager" />
         </div>
         <div className="container sport-hero__inner">
           <Reveal>
@@ -39,6 +41,7 @@ export default function Sports() {
             <h1 className="display display--hero" style={{ fontSize: 'clamp(3.5rem, 12vw, 12rem)' }}>
               Built to<br /><span style={{ color: 'var(--orange)' }}>run.</span>
             </h1>
+            <IllustrativeNote tone="dark" />
           </Reveal>
         </div>
       </section>
@@ -71,7 +74,7 @@ export default function Sports() {
         <div className="container two-col">
           <Reveal>
             <figure className="photo photo--tilt" style={{ aspectRatio: '4 / 5' }}>
-              <img src="images/runners-sunset.jpg" alt="Editorial photograph of runners at sunset" loading="lazy" />
+              <OptimizedImage src="images/runners-sunset.jpg" alt="Editorial photograph of runners at sunset" loading="lazy" />
             </figure>
           </Reveal>
           <Reveal delay={0.12}>
@@ -84,15 +87,13 @@ export default function Sports() {
             </p>
             <div style={{ marginTop: '2.5rem', display: 'grid', gap: '1rem' }}>
               <div className="photo" style={{ aspectRatio: '16 / 9' }}>
-                <img src="images/football-pitch.jpg" alt="Editorial photograph of a football pitch" loading="lazy" />
+                <OptimizedImage src="images/football-pitch.jpg" alt="Editorial photograph of a football pitch" loading="lazy" />
               </div>
               <div className="photo" style={{ aspectRatio: '16 / 9' }}>
-                <img src="images/basketball-hoop.jpg" alt="Editorial photograph of a basketball hoop" loading="lazy" />
+                <OptimizedImage src="images/basketball-hoop.jpg" alt="Editorial photograph of a basketball hoop" loading="lazy" />
               </div>
             </div>
-            <p style={{ marginTop: '1rem', fontSize: '0.75rem', opacity: 0.6 }}>
-              Generic sports imagery — not photographs of Kericho High teams or facilities.
-            </p>
+            <IllustrativeNote />
             <Link to="/student-life" className="text-link" style={{ marginTop: '1.5rem' }}>
               See student life <ArrowUpRight size={18} aria-hidden="true" />
             </Link>

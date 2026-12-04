@@ -1,3 +1,5 @@
+import OptimizedImage from '../components/OptimizedImage';
+import IllustrativeNote from '../components/IllustrativeNote';
 import PageIntro from '../components/PageIntro';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
@@ -18,6 +20,7 @@ export default function History() {
         index="1959"
         tone="green"
         image="images/tea-hills.jpg"
+        imageNote
       />
 
       <section className="section section--cream">
@@ -70,8 +73,9 @@ export default function History() {
           </Reveal>
           <Reveal delay={0.12}>
             <div className="photo photo--tilt" style={{ aspectRatio: '4 / 3' }}>
-              <img src="images/boys-writing.jpg" alt="Black and white editorial photograph of students writing at desks" loading="lazy" />
+              <OptimizedImage src="images/boys-writing.jpg" alt="Black and white editorial photograph of students writing at desks" loading="lazy" />
             </div>
+            <IllustrativeNote />
           </Reveal>
         </div>
       </section>

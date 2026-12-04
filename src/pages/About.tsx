@@ -1,6 +1,8 @@
+import OptimizedImage from '../components/OptimizedImage';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import CtaBand from '../components/CtaBand';
+import IllustrativeNote from '../components/IllustrativeNote';
 import PageIntro from '../components/PageIntro';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
@@ -25,8 +27,9 @@ export default function About() {
         <div className="container about-split">
           <Reveal>
             <div className="about-split__photo photo photo--tilt">
-              <img src="images/hero-students.jpg" alt="Editorial photograph of students in school uniforms" loading="lazy" />
+              <OptimizedImage src="images/hero-students.jpg" alt="Editorial photograph of students in school uniforms" loading="lazy" />
             </div>
+            <IllustrativeNote />
           </Reveal>
           <Reveal delay={0.12}>
             <span className="side-label">Since 1959</span>

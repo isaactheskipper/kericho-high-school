@@ -1,4 +1,6 @@
+import OptimizedImage from './OptimizedImage';
 import type { ReactNode } from 'react';
+import IllustrativeNote from './IllustrativeNote';
 import Reveal from './Reveal';
 
 type Props = {
@@ -9,6 +11,7 @@ type Props = {
   tone?: 'cream' | 'green' | 'orange';
   image?: string;
   imageAlt?: string;
+  imageNote?: boolean;
 };
 
 export default function PageIntro({
@@ -19,12 +22,13 @@ export default function PageIntro({
   tone = 'cream',
   image,
   imageAlt = '',
+  imageNote = false,
 }: Props) {
   return (
     <section className={`page-intro page-intro--${tone}`}>
       {image && (
         <div className="page-intro__photo" aria-hidden="true">
-          <img src={image} alt={imageAlt} />
+          <OptimizedImage src={image} alt={imageAlt} loading="eager" />
         </div>
       )}
       <div className="container page-intro__inner">
@@ -39,6 +43,12 @@ export default function PageIntro({
               {index && <span className="page-intro__index" aria-hidden="true">{index}</span>}
             </div>
           </Reveal>
+        )}
+        {imageNote && (
+          <IllustrativeNote
+            tone={tone === 'cream' ? 'light' : 'dark'}
+            className="page-intro__note"
+          />
         )}
       </div>
     </section>

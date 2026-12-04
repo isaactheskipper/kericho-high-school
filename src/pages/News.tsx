@@ -1,5 +1,7 @@
+import OptimizedImage from '../components/OptimizedImage';
 import { Link } from 'react-router-dom';
 import CtaBand from '../components/CtaBand';
+import IllustrativeNote from '../components/IllustrativeNote';
 import PageIntro from '../components/PageIntro';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
@@ -25,7 +27,7 @@ export default function News() {
           <Reveal>
             <Link to={`/news/${feature.slug}`} className="news-feature-wide">
               <div className="news-feature-wide__img">
-                <img src={feature.image} alt={feature.title} loading="lazy" />
+                <OptimizedImage src={feature.image} alt={feature.title} loading="lazy" />
               </div>
               <div>
                 <span className="side-label">{feature.kicker} · {feature.date}</span>
@@ -40,7 +42,7 @@ export default function News() {
               <Reveal key={a.slug} delay={i * 0.08}>
                 <Link to={`/news/${a.slug}`} className="article-card">
                   <div className="article-card__media">
-                    <img src={a.image} alt={a.title} loading="lazy" />
+                    <OptimizedImage src={a.image} alt={a.title} loading="lazy" />
                   </div>
                   <div className="article-card__meta"><span>{a.kicker}</span><span>{a.date}</span></div>
                   <h3 className="article-card__title">{a.title}</h3>
@@ -49,14 +51,16 @@ export default function News() {
               </Reveal>
             ))}
           </div>
+          <IllustrativeNote />
           <Reveal>
-            <div className="notice" style={{ marginTop: '4rem' }}>
+            <div className="notice" style={{ marginTop: '2rem' }}>
               <span className="eyebrow">Editorial note</span>
               <p>
                 This noticeboard is built from published, dated sources rather than a live school
                 feed. No current news articles, announcements or deadlines have been invented. For
                 the latest information, contact the school office or follow the verified X account,
-                @KerichoHigh.
+                @KerichoHigh. See <Link to="/events">events and the school calendar</Link> for
+                recurring activities.
               </p>
             </div>
           </Reveal>

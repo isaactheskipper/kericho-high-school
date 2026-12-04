@@ -1,5 +1,7 @@
+import OptimizedImage from '../components/OptimizedImage';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import IllustrativeNote from '../components/IllustrativeNote';
 import Reveal from '../components/Reveal';
 import { ARTICLES, CLUBS } from '../data/site';
 
@@ -15,34 +17,35 @@ export function Life() {
         </Reveal>
         <div className="life__collage">
           <figure className="life__cell life__cell--a">
-            <img src="images/assembly.jpg" alt="Editorial photograph of a school assembly" loading="lazy" />
+            <OptimizedImage src="images/assembly.jpg" alt="Editorial photograph of a school assembly" loading="lazy" />
             <figcaption>Assembly</figcaption>
           </figure>
           <figure className="life__cell life__cell--b">
-            <img src="images/students-laughing.jpg" alt="Editorial photograph of students in uniforms laughing" loading="lazy" />
+            <OptimizedImage src="images/students-laughing.jpg" alt="Editorial photograph of students in uniforms laughing" loading="lazy" />
             <figcaption>Brotherhood</figcaption>
           </figure>
           <figure className="life__cell life__cell--c">
-            <img src="images/classroom-smiling.jpg" alt="Editorial photograph of students in a classroom" loading="lazy" />
+            <OptimizedImage src="images/classroom-smiling.jpg" alt="Editorial photograph of students in a classroom" loading="lazy" />
             <figcaption>In class</figcaption>
           </figure>
           <figure className="life__cell life__cell--d">
-            <img src="images/school-community.jpg" alt="Editorial photograph of a group of students outdoors" loading="lazy" />
+            <OptimizedImage src="images/school-community.jpg" alt="Editorial photograph of a group of students outdoors" loading="lazy" />
             <figcaption>Community</figcaption>
           </figure>
           <figure className="life__cell life__cell--e">
-            <img src="images/exam-hall.jpg" alt="Editorial photograph of students in an exam hall" loading="lazy" />
+            <OptimizedImage src="images/exam-hall.jpg" alt="Editorial photograph of students in an exam hall" loading="lazy" />
             <figcaption>Focus</figcaption>
           </figure>
           <figure className="life__cell life__cell--f">
-            <img src="images/classroom-lecture.jpg" alt="Editorial photograph of a classroom lecture" loading="lazy" />
+            <OptimizedImage src="images/classroom-lecture.jpg" alt="Editorial photograph of a classroom lecture" loading="lazy" />
             <figcaption>Learning</figcaption>
           </figure>
           <span className="life__overlay" aria-hidden="true">Brotherhood</span>
         </div>
         <div className="life__foot">
           <Reveal>
-            <span className="eyebrow">Clubs &amp; societies</span>
+            <IllustrativeNote tone="dark" />
+            <span className="eyebrow" style={{ marginTop: '1.5rem' }}>Clubs &amp; societies</span>
             <div className="life__clubs" style={{ marginTop: '1.25rem' }}>
               {CLUBS.map((club) => (
                 <span key={club.name}>{club.name}</span>
@@ -64,7 +67,7 @@ export function Sports() {
   return (
     <section className="sports" aria-labelledby="sports-title">
       <div className="sports__bg" aria-hidden="true">
-        <img src="images/athletics-start.jpg" alt="" loading="lazy" />
+        <OptimizedImage src="images/athletics-start.jpg" alt="" loading="lazy" />
       </div>
       <div className="container sports__inner">
         <Reveal>
@@ -95,6 +98,7 @@ export function Sports() {
           </Reveal>
         </div>
         <div className="sports__foot">
+          <IllustrativeNote tone="dark" />
           <p style={{ fontSize: '0.75rem', opacity: 0.6, maxWidth: '62ch' }}>
             Named patrons and competition levels are published on the official school website. No
             specific championship results are claimed here.
@@ -180,7 +184,7 @@ export function News() {
           <Reveal>
             <Link to={`/news/${feature.slug}`} className="news__feature">
               <div className="news__feature-media">
-                <img src={feature.image} alt={feature.title} loading="lazy" />
+                <OptimizedImage src={feature.image} alt={feature.title} loading="lazy" />
               </div>
               <article className="article-card">
                 <div className="article-card__meta">
@@ -205,6 +209,7 @@ export function News() {
             </div>
           </Reveal>
         </div>
+        <IllustrativeNote />
         <p className="news__disclosure">
           These are dated items from the research sources documented in RESEARCH.md, not a live
           news feed. The school does not currently publish a retrievable archive of recent news.

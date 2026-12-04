@@ -1,4 +1,5 @@
 import GalleryGrid from '../components/GalleryGrid';
+import IllustrativeNote from '../components/IllustrativeNote';
 import PageIntro from '../components/PageIntro';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
@@ -20,6 +21,7 @@ export default function Gallery() {
       />
       <section className="section section--deep">
         <div className="container">
+          <IllustrativeNote tone="dark" />
           <Reveal>
             <GalleryGrid items={GALLERY} className="gallery-page-grid" />
           </Reveal>

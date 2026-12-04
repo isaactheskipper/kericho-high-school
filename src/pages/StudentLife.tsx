@@ -1,6 +1,8 @@
+import OptimizedImage from '../components/OptimizedImage';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import CtaBand from '../components/CtaBand';
+import IllustrativeNote from '../components/IllustrativeNote';
 import PageIntro from '../components/PageIntro';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
@@ -67,15 +69,13 @@ export default function StudentLife() {
             {gallery.map((g, i) => (
               <Reveal key={g.src} delay={i * 0.06}>
                 <figure className="photo photo--tilt" style={{ aspectRatio: '3 / 4' }}>
-                  <img src={g.src} alt={g.label} loading="lazy" />
+                  <OptimizedImage src={g.src} alt={g.label} loading="lazy" />
                 </figure>
                 <p style={{ marginTop: '0.75rem', fontWeight: 700, fontSize: '0.875rem' }}>{g.label}</p>
               </Reveal>
             ))}
           </div>
-          <p style={{ marginTop: '2rem', fontSize: '0.8125rem', opacity: 0.65 }}>
-            Illustrative photography. These images do not depict Kericho High School students.
-          </p>
+          <IllustrativeNote />
           <Link to="/gallery" className="text-link" style={{ marginTop: '1.5rem' }}>
             More images <ArrowUpRight size={18} aria-hidden="true" />
           </Link>

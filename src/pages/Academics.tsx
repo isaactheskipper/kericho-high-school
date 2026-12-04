@@ -20,6 +20,7 @@ export default function Academics() {
         index="05"
         tone="cream"
         image="images/classroom-lecture.jpg"
+        imageNote
       />
 
       <section className="section section--cream">

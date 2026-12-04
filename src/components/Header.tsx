@@ -1,13 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { NAV } from '../data/site';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -20,16 +23,18 @@ export default function Header() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
     document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKey);
     };
   }, [open]);
+
+  useDialogFocus({
+    open,
+    containerRef: menuRef,
+    initialFocusRef: closeRef,
+    onClose: () => setOpen(false),
+  });
 
   const solid = scrolled || pathname !== '/' || open;
 
@@ -37,13 +42,13 @@ export default function Header() {
     <>
       <header className={`header ${solid ? 'header--solid' : 'header--over'}`}>
         <div className="container header__inner">
-          <Link to="/" className="brand" aria-label="Kericho High School — home">
+          <Link to="/" className="brand" aria-label="Kericho High School Education for Life — home">
             <svg className="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
               <rect width="64" height="64" fill="#FF5A36" />
               <path d="M17 12h9v15l13-15h11L34 30l17 22H39L26 35v17h-9V12Z" fill="#164E36" />
             </svg>
             <span className="brand__text">
-              <span className="brand__name">Kericho High</span>
+              <span className="brand__name">Kericho High School</span>{' '}
               <span className="brand__sub">Education for Life</span>
             </span>
           </Link>
@@ -75,11 +80,13 @@ export default function Header() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={menuRef}
             id="mobile-menu"
             className="mobile-menu"
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
+            tabIndex={-1}
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
@@ -88,11 +95,11 @@ export default function Header() {
             <div className="mobile-menu__top">
               <span className="eyebrow">Kericho High · Est. 1959</span>
               <button
+                ref={closeRef}
                 type="button"
                 className="mobile-menu__close"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                autoFocus
               >
                 <X aria-hidden="true" />
               </button>

@@ -20,6 +20,7 @@ export default function Alumni() {
         index="09"
         tone="green"
         image="images/tea-farmer.jpg"
+        imageNote
       />
       <section className="section section--green">
         <div className="container">

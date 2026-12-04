@@ -1,4 +1,6 @@
+import OptimizedImage from '../components/OptimizedImage';
 import CtaBand from '../components/CtaBand';
+import IllustrativeNote from '../components/IllustrativeNote';
 import PageIntro from '../components/PageIntro';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
@@ -28,13 +30,13 @@ export default function Departments() {
                 <p>{d.blurb}</p>
               </div>
               <div className="dept-row__img">
-                <img src={d.image} alt={`Editorial photograph representing ${d.name}`} loading="lazy" />
+                <OptimizedImage src={d.image} alt={`Editorial photograph representing ${d.name}`} loading="lazy" />
               </div>
             </Reveal>
           ))}
-          <p style={{ marginTop: '2.5rem', fontSize: '0.8125rem', opacity: 0.65, maxWidth: '72ch' }}>
+          <IllustrativeNote />
+          <p style={{ marginTop: '1rem', fontSize: '0.8125rem', opacity: 0.65, maxWidth: '72ch' }}>
             Department names and descriptions are reproduced from the official school website.
-            Illustrative photography is not a photograph of school facilities.
           </p>
         </div>
       </section>

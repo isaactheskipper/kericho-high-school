@@ -1,5 +1,7 @@
+import OptimizedImage from '../components/OptimizedImage';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import IllustrativeNote from '../components/IllustrativeNote';
 import Reveal from '../components/Reveal';
 import { CORE_VALUES, DEPARTMENTS, TIMELINE } from '../data/site';
 
@@ -22,13 +24,14 @@ export function Intro() {
             exchange on these grounds.
           </p>
           <figure className="intro__photo photo photo--tilt">
-            <img
+            <OptimizedImage
               src="images/students-uniform-group.jpg"
               alt="Editorial photograph of students in school uniforms"
-              loading="lazy"
+              sizes="(max-width: 700px) 100vw, 435px"
             />
             <span className="intro__stamp" aria-hidden="true">Education<br />for Life.</span>
           </figure>
+          <IllustrativeNote />
           <Link to="/about" className="text-link" style={{ marginTop: '2.5rem' }}>
             Read our story <ArrowRight size={18} aria-hidden="true" />
           </Link>
@@ -110,13 +113,14 @@ export function Greatness() {
           </Reveal>
           <Reveal delay={0.14}>
             <figure className="greatness__photo">
-              <img
+              <OptimizedImage
                 src="images/boys-writing.jpg"
                 alt="Black and white editorial photograph of students writing at desks"
-                loading="lazy"
+                sizes="(max-width: 700px) 90vw, 420px"
               />
               <figcaption>The daily work</figcaption>
             </figure>
+            <IllustrativeNote />
           </Reveal>
         </div>
       </div>
@@ -147,7 +151,7 @@ export function Academics() {
                 <h3 className="department__name">{dept.name}</h3>
                 <p className="department__blurb">{dept.blurb}</p>
                 <span className="department__thumb" aria-hidden="true">
-                  <img src={dept.image} alt="" loading="lazy" />
+                  <OptimizedImage src={dept.image} alt="" loading="lazy" />
                 </span>
               </Reveal>
             ))}

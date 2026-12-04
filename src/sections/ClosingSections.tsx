@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import GalleryGrid from '../components/GalleryGrid';
+import IllustrativeNote from '../components/IllustrativeNote';
 import Reveal from '../components/Reveal';
 import { ALUMNI, GALLERY } from '../data/site';
 
@@ -100,6 +101,7 @@ export function GalleryHome() {
             </Link>
           </Reveal>
         </div>
+        <IllustrativeNote tone="dark" />
         <Reveal delay={0.1}>
           <GalleryGrid items={GALLERY.slice(0, 8)} className="gallery-grid" />
         </Reveal>

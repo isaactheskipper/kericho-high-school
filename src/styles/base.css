@@ -315,11 +315,13 @@ ol {
   line-height: 0.95;
   text-align: center;
   padding: 1rem;
-  transition: transform var(--dur) var(--ease), background var(--dur-fast);
+  box-shadow: 0 16px 38px rgba(10, 36, 25, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform var(--dur) var(--ease), background var(--dur-fast), box-shadow var(--dur);
 }
 .circle-cta:hover {
   transform: scale(1.08) rotate(-4deg);
   background: var(--cream);
+  box-shadow: 0 22px 48px rgba(10, 36, 25, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 .circle-cta svg {
   margin-top: 0.5rem;
@@ -338,7 +340,34 @@ ol {
 }
 .text-link:hover {
   gap: 1.1rem;
-  color: var(--orange);
+  color: var(--green);
+}
+.section--green .text-link:hover,
+.section--deep .text-link:hover,
+.section--black .text-link:hover,
+.page-intro--green .text-link:hover {
+  color: var(--cream);
+}
+.section--orange .text-link:hover,
+.page-intro--orange .text-link:hover {
+  color: var(--black);
+}
+
+.optimized-picture {
+  display: contents;
+}
+
+.illustrative-note {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-top: 0.85rem;
+}
+.illustrative-note--dark {
+  color: var(--cream);
 }
 
 /* photo treatments */

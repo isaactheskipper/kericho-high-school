@@ -19,7 +19,7 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  color: var(--orange);
+  color: var(--green);
   text-transform: none;
   letter-spacing: -0.03em;
 }
@@ -28,8 +28,16 @@
   font-weight: 700;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--green);
   margin-bottom: 1.25rem;
+}
+.section--green .side-label,
+.section--deep .side-label,
+.page-intro--green .side-label,
+.section--green .big-statement em,
+.section--deep .big-statement em,
+.page-intro--green .big-statement em {
+  color: var(--cream);
 }
 .prose p + p { margin-top: 1.1em; }
 .prose { max-width: 68ch; line-height: 1.7; }
@@ -73,7 +81,7 @@
   font-weight: 700;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--green);
   margin-bottom: 1rem;
 }
 .identity-grid p { font-size: 0.9375rem; line-height: 1.6; }
@@ -154,8 +162,8 @@
   transition: background var(--dur-fast), color var(--dur-fast);
 }
 .pathway:hover { background: var(--green); color: var(--cream); }
-.pathway:hover .pathway__n { color: var(--orange); }
-.pathway__n { font-family: var(--font-display); font-weight: 900; font-size: 0.85rem; color: var(--orange); }
+.pathway:hover .pathway__n { color: var(--cream); }
+.pathway__n { font-family: var(--font-display); font-weight: 900; font-size: 0.85rem; color: var(--green); }
 .pathway h3 {
   font-family: var(--font-display);
   font-weight: 900;
@@ -185,7 +193,7 @@
   border-top: 1px solid currentColor;
 }
 .dept-row:nth-child(even) .dept-row__img { order: -1; }
-.dept-row__n { font-family: var(--font-display); font-weight: 900; font-size: 2rem; color: var(--orange); letter-spacing: -0.06em; }
+.dept-row__n { font-family: var(--font-display); font-weight: 900; font-size: 2rem; color: var(--green); letter-spacing: -0.06em; }
 .dept-row h2 {
   font-family: var(--font-display);
   font-weight: 900;
@@ -222,7 +230,7 @@
   color: var(--cream);
 }
 .club p { margin-top: 1rem; font-size: 0.875rem; color: var(--on-green-muted); }
-.club span { color: var(--orange); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.club span { color: var(--cream); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 
 /* sports page */
 .sport-hero {
@@ -345,7 +353,7 @@
   border-top: 1px solid rgba(243,239,229,0.3);
 }
 .alumni-row:last-child { border-bottom: 1px solid rgba(243,239,229,0.3); }
-.alumni-row__n { color: var(--orange); font-family: var(--font-display); font-weight: 900; font-size: 0.85rem; }
+.alumni-row__n { color: var(--cream); font-family: var(--font-display); font-weight: 900; font-size: 0.85rem; }
 .alumni-row h3 {
   font-family: var(--font-display);
   font-weight: 800;
@@ -364,7 +372,7 @@
   border-top: 2px solid currentColor;
   padding-top: 2rem;
 }
-.admissions-step__n { font-family: var(--font-display); font-weight: 900; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.8; letter-spacing: -0.08em; color: var(--orange); }
+.admissions-step__n { font-family: var(--font-display); font-weight: 900; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.8; letter-spacing: -0.08em; color: var(--green); }
 .admissions-step h3 { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; line-height: 1; text-transform: uppercase; letter-spacing: -0.04em; margin-top: 1.5rem; }
 .admissions-step p { margin-top: 1rem; font-size: 0.9375rem; line-height: 1.6; }
 
@@ -395,7 +403,7 @@
   margin-bottom: 0.5rem;
 }
 .contact-detail a, .contact-detail p { font-size: 1.05rem; font-weight: 600; }
-.contact-detail a:hover { color: var(--orange); }
+.contact-detail a:hover { color: var(--green); text-decoration: underline; }
 .form-panel { border: 2px solid currentColor; padding: clamp(1.5rem, 4vw, 3rem); }
 .form-success {
   background: var(--green);
